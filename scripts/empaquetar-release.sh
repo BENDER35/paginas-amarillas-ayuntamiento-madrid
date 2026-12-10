@@ -18,6 +18,7 @@ cp windows-dotnet/PaginasAmarillasMadridWindows/Program.cs \
    windows-dotnet/PaginasAmarillasMadridWindows/PaginasAmarillasMadridWindows.csproj \
    paquete/windows/PaginasAmarillasMadridWindows/
 cp windows-dotnet/*.bat paquete/windows/ 2>/dev/null || true
+mkdir -p paquete/windows/publish/datos && cp datos/contactos.csv paquete/windows/publish/datos/
 
 cp datos/contactos.csv paquete/datos/
 cp README.md README_english.md README_euskera.md README_bable.md paquete/

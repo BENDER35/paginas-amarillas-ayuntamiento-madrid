@@ -29,12 +29,18 @@ Sin ellos los workflows ocupados **no fallan**: avisan («espejo omitido») y el
 cada 10 minutos sigue cubriendo la dirección GitLab → GitHub, mientras que
 `scripts/mirror_push.sh` cubre ambas desde tu máquina.
 
-## Verificación (en vivo)
+## Verificación (en vivo, 2026-12-10)
 
-La verificación en vivo de este repositorio se describe en el commit
-«verificacion espejo» del historial: un commit vacío empujado solo a GitLab debe
-aparecer en GitHub vía el sondeo, y uno empujado solo a GitHub debe llegar a GitLab
-vía `mirror-a-gitlab`. Compruébalo tú mismo:
+Comprobado en ambos sentidos con commits vacíos (quedan en el historial a propósito):
+
+1. **GitLab → GitHub:** `ac0be59` («verificacion espejo GitLab->GitHub 1») empujado solo
+   a GitLab apareció en GitHub al lanzar el sondeo `mirror-desde-gitlab.yml` (run 48640456774, success).
+2. **GitHub → GitLab:** `6b145f4` («verificacion espejo GitHub->GitLab 1») empujado solo
+   a GitHub llegó a GitLab con el push automático de `mirror-a-gitlab.yml` (run 48640522275, success),
+   usando el secreto `GITLAB_MIRROR_TOKEN` (Project Access Token `mirror-bot`, `write_repository`, caduca 2027-12-10).
+3. **Estado:** `git ls-remote` de ambos remotos dan el mismo SHA en `main` (`6b145f4` en la verificación).
+
+Compruébalo tú mismo:
 
 ```bash
 git ls-remote origin refs/heads/main   # mismo SHA
